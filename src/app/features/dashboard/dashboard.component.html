@@ -1,0 +1,16 @@
+<div class="h-screen flex flex-col bg-background">
+  <app-hospital-header></app-hospital-header>
+
+  <div class="flex flex-1 overflow-hidden">
+    <app-hospital-sidebar></app-hospital-sidebar>
+
+    <main class="flex-1 overflow-auto">
+      <app-patient-header></app-patient-header>
+
+      <div class="p-6 space-y-6">
+        <app-visit-scheduling></app-visit-scheduling>
+        <app-medical-records></app-medical-records>
+      </div>
+    </main>
+  </div>
+</div>

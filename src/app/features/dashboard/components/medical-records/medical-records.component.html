@@ -1,0 +1,94 @@
+<div class="bg-card rounded-lg border border-border">
+  <div class="flex items-center justify-between p-6 border-b border-border w-full">
+    <div class="flex items-center justify-between w-full">
+      <!-- Tabs -->
+      <div class="grid grid-cols-2 border rounded-md overflow-hidden">
+        <button 
+          class="px-4 py-2 text-sm"
+          [ngClass]="activeTab === 'services' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted hover:text-foreground'"
+          (click)="setActiveTab('services')">
+          Services
+        </button>
+        <button 
+          class="px-4 py-2 text-sm"
+          [ngClass]="activeTab === 'medical-records' ? 'bg-primary text-primary-foreground' : 'hover:bg-muted hover:text-foreground'"
+          (click)="setActiveTab('medical-records')">
+          Medical Records
+        </button>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="flex gap-2">
+        <button class="border rounded-md px-3 py-1 flex items-center text-sm">
+          <lucide-icon name="download" class="h-4 w-4 mr-2"></lucide-icon> Download
+        </button>
+        <button class="border rounded-md px-3 py-1 flex items-center text-sm">
+          <lucide-icon name="printer" class="h-4 w-4 mr-2"></lucide-icon> Print
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Tab -->
+  <div *ngIf="activeTab === 'services'" class="p-6">
+    <div class="mb-4">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="flex items-center gap-2">
+          <div class="bg-muted rounded-full h-6 w-6 flex items-center justify-center text-xs">DK</div>
+          <span class="text-sm">Doctor: Dr. Adarsh Karunepath</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="bg-muted rounded-full h-6 w-6 flex items-center justify-center text-xs">D</div>
+          <span class="text-sm">Nurse: Devika</span>
+        </div>
+        <button class="px-2 py-1 text-sm flex items-center hover:bg-muted rounded-md">
+          <lucide-icon name="plus" class="h-4 w-4 mr-1"></lucide-icon> Add Service
+        </button>
+      </div>
+
+      <button class="border rounded-md px-3 py-1 flex items-center text-sm mb-4">
+        <lucide-icon name="filter" class="h-4 w-4 mr-2"></lucide-icon> Filter
+      </button>
+    </div>
+
+    <table class="w-full border-collapse">
+      <thead>
+        <tr class="text-left border-b">
+          <th class="p-2">Service Name</th>
+          <th class="p-2">Doctor</th>
+          <th class="p-2">Nurse</th>
+          <th class="p-2">Invoice Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let service of servicesData" class="border-b">
+          <td class="p-2 font-medium">{{ service.service }}</td>
+          <td class="p-2">{{ service.doctor }}</td>
+          <td class="p-2">{{ service.nurse }}</td>
+          <td class="p-2">
+            <span [ngClass]="service.statusColor === 'success' ? 'bg-success text-success-foreground px-2 py-1 rounded-full text-xs' : 'bg-warning text-warning-foreground px-2 py-1 rounded-full text-xs'">
+              ● {{ service.status }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Medical Records Tab -->
+  <div *ngIf="activeTab === 'medical-records'" class="p-6">
+    <div class="space-y-4">
+      <div *ngFor="let record of medicalRecordsData" class="border border-border rounded-lg p-4">
+        <div class="flex items-center justify-between mb-3">
+          <span [ngClass]="record.status === 'completed' ? 'bg-success text-success-foreground px-2 py-1 rounded-full text-xs' : 'bg-warning text-warning-foreground px-2 py-1 rounded-full text-xs'">
+            {{ record.status === 'completed' ? '✓' : '○' }} {{ record.category }}
+          </span>
+          <button class="px-2 py-1 text-sm hover:bg-muted rounded-md">Edit</button>
+        </div>
+        <ul class="space-y-1 text-sm text-muted-foreground">
+          <li *ngFor="let note of record.notes">• {{ note }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
