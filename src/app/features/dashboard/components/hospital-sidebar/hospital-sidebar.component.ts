@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { DashboardService } from '../../services/dashboard.service';
 interface MenuItem {
   icon: string;
   active: boolean;
@@ -22,7 +23,15 @@ export class HospitalSidebarComponent {
     { icon: 'settings', active: false },
   ];
   sidebarOpen = false;
+
+   constructor(private dashboardService: DashboardService) {
+    // Subscribe to shared service state
+    this.dashboardService.sidebarOpen$.subscribe(open => {
+      this.sidebarOpen = open;
+    });
+  }
   toggleSidebar() {
-    this.sidebarOpen = !this.sidebarOpen;
+    //this.sidebarOpen = !this.sidebarOpen;
+    this.dashboardService.toggleSidebar();
   }
 }
