@@ -2,6 +2,7 @@ const { fontFamily } = require("tailwindcss/defaultTheme");
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
+  prefix: 'tw-',
   darkMode: ["class"],
   content: [
     "./src/**/*.{html,ts}", // Angular templates & components

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import {
    LucideAngularModule, Users, Calendar, FileText, Settings, BarChart3, 
-   Stethoscope, Pill, ClipboardList, CreditCard ,Download, Printer, Filter, Plus
+   Stethoscope, Pill, ClipboardList, CreditCard ,Download, Printer, Filter, Plus,ArrowLeft
   } from 'lucide-angular';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -24,7 +24,7 @@ import { AppComponent } from './app.component';
       Pill,
       ClipboardList,
       CreditCard,
-      Download, Printer, Filter, Plus
+      Download, Printer, Filter, Plus,ArrowLeft
     })
   ],
   exports: [LucideAngularModule],

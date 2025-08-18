@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { LucideAngularModule, Home, Settings, Users, Calendar, Stethoscope, FileText,Pill, ClipboardList,CreditCard, BarChart3, Download, 
   Printer,  
   Plus,      
-  Filter  } from 'lucide-angular';
+  Filter ,ArrowLeft, X, Menu, Bell } from 'lucide-angular';
 import { DashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardComponent } from './dashboard.component';
 import { HospitalHeaderComponent } from './components/hospital-header/hospital-header.component';
@@ -27,8 +27,9 @@ import { FormsModule } from '@angular/forms';
     FormsModule,
     DashboardRoutingModule,
     LucideAngularModule.pick({ Home, Settings, Users, Calendar, Stethoscope, FileText,Pill, ClipboardList,CreditCard, BarChart3, Printer, Download ,
-  Plus,      
-  Filter  }) 
+  Plus,  
+  ArrowLeft,    
+  Filter,X ,Menu, Bell  }) 
   ],
   exports: [
     HospitalSidebarComponent ,

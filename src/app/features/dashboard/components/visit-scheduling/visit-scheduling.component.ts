@@ -10,16 +10,24 @@ export class VisitSchedulingComponent {
 
   timeSlots = [
     '08:40 AM', '11:30 PM', '02:10 PM', '04:00 PM',
-    '08:00 PM', '04:00 PM', '08:00 PM', '04:00 PM'
+    '08:00 PM', '04:30 PM', '08:00 AM', '04:50 PM'
   ];
 
-  selectedDate = '12 March 2025 (Friday)';
+  selectedDate = '12 March 2025 (Friday)'; // <-- Use this for binding
 
   dates = [
     '12 March 2025 (Friday)',
     '13 March 2025 (Saturday)'
   ];
+
+  isDateMenuOpen = false;
+
   selectTime(time: string) {
     this.selectedTime = time;
+  }
+
+  selectDate(date: string) { // <-- Keep only this, no duplicate variable
+    this.selectedDate = date;
+    this.isDateMenuOpen = false;
   }
 }

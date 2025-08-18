@@ -21,5 +21,8 @@ export class HospitalSidebarComponent {
     { icon: 'bar-chart-3', active: false },
     { icon: 'settings', active: false },
   ];
-
+  sidebarOpen = false;
+  toggleSidebar() {
+    this.sidebarOpen = !this.sidebarOpen;
+  }
 }

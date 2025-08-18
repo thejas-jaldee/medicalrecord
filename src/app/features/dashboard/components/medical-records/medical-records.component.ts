@@ -6,7 +6,8 @@ import { Component } from '@angular/core';
   styleUrls: ['./medical-records.component.scss']
 })
 export class MedicalRecordsComponent {
-      activeTab: 'services' | 'medical-records' = 'services';
+      activeTab: string = 'services';
+
       servicesData = [
     { service: 'Service 1', doctor: 'Dr. Hari Krishnan', nurse: 'Devika', status: 'Pending', statusColor: 'warning' },
     { service: 'Service 2', doctor: 'Dr. Hari Krishnan', nurse: 'Devika', status: 'Completed', statusColor: 'success' },
