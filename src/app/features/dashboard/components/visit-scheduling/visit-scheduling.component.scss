@@ -1,0 +1,31 @@
+.card {
+  border-color: var(--bs-border-color);
+
+  .btn-primary {
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--bs-primary) 90%, black);
+    }
+  }
+
+  .dropdown-menu {
+    border-radius: 0.5rem;
+    border: 1px solid var(--bs-border-color);
+  }
+
+  .btn-sm {
+    border-radius: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-outline-secondary {
+    border: 1px solid var(--bs-border-color);
+    background-color: var(--bs-body-bg);
+
+    &:hover {
+      background-color: var(--bs-secondary-bg);
+    }
+  }
+}

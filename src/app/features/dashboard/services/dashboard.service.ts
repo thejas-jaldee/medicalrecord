@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable } from 'rxjs'; // Import Observable as well
+import { BehaviorSubject, Observable } from 'rxjs';
 
 interface MenuItem {
   icon: string;
@@ -11,6 +11,7 @@ interface MenuItem {
 })
 export class DashboardService {
 
+  // Menu Items (can be shared across components)
   menuItems: MenuItem[] = [
     { icon: 'users', active: false },
     { icon: 'calendar', active: false },
@@ -23,19 +24,12 @@ export class DashboardService {
     { icon: 'settings', active: false },
   ];
 
-  // Initialize sidebarOpen to a default value
-  sidebarOpen: boolean = false; 
-
+  // Sidebar state management
   private _sidebarOpen = new BehaviorSubject<boolean>(false);
-  sidebarOpen$: Observable<boolean> = this._sidebarOpen.asObservable(); // Explicitly type sidebarOpen$
+  sidebarOpen$: Observable<boolean> = this._sidebarOpen.asObservable();
 
-  constructor() { 
-   
-    this.sidebarOpen$.subscribe((open: boolean) => { 
-        this.sidebarOpen = open;
-    });
-  }
-  
+  constructor() {}
+
   toggleSidebar() {
     this._sidebarOpen.next(!this._sidebarOpen.value);
   }
@@ -46,5 +40,10 @@ export class DashboardService {
 
   openSidebar() {
     this._sidebarOpen.next(true);
+  }
+
+  // Optional getter for synchronous usage
+  get sidebarOpen(): boolean {
+    return this._sidebarOpen.value;
   }
 }

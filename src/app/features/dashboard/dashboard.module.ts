@@ -1,38 +1,38 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Home, Settings, Users, Calendar, Stethoscope, FileText,Pill, ClipboardList,CreditCard, BarChart3, Download, 
-  Printer,  
-  Plus,      
-  Filter ,ArrowLeft, X, Menu, Bell } from 'lucide-angular';
-import { DashboardRoutingModule } from './dashboard-routing.module';
 import { DashboardComponent } from './dashboard.component';
-import { HospitalHeaderComponent } from './components/hospital-header/hospital-header.component';
-import { HospitalSidebarComponent } from './components/hospital-sidebar/hospital-sidebar.component';
-import { PatientHeaderComponent } from './components/patient-header/patient-header.component';
-import { VisitSchedulingComponent } from './components/visit-scheduling/visit-scheduling.component';
-import { MedicalRecordsComponent } from './components/medical-records/medical-records.component';
 import { FormsModule } from '@angular/forms';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { HospitalHeaderModule } from './components/hospital-header/hospital-header.module';
+import { HospitalSidebarModule } from './components/hospital-sidebar/hospital-sidebar.module';
+import { MedicalRecordsModule } from './components/medical-records/medical-records.module';
+import { PatientHeaderModule } from './components/patient-header/patient-header.module';
+import { VisitSchedulingModule } from './components/visit-scheduling/visit-scheduling.module';
+import { RouterModule, Routes } from '@angular/router';
+
+const routes: Routes = [
+  {path:'', component: DashboardComponent}
+];
 
 @NgModule({
   declarations: [
     DashboardComponent,
-    HospitalHeaderComponent,
-    HospitalSidebarComponent,
-    PatientHeaderComponent,
-    VisitSchedulingComponent,
-    MedicalRecordsComponent
+    
+    
   ],
   imports: [
     CommonModule,
     FormsModule,
-    DashboardRoutingModule,
-    LucideAngularModule.pick({ Home, Settings, Users, Calendar, Stethoscope, FileText,Pill, ClipboardList,CreditCard, BarChart3, Printer, Download ,
-  Plus,  
-  ArrowLeft,    
-  Filter,X ,Menu, Bell  }) 
+    FontAwesomeModule,
+    HospitalHeaderModule, 
+    HospitalSidebarModule,
+    MedicalRecordsModule,
+    PatientHeaderModule,
+    VisitSchedulingModule,
+    RouterModule.forChild(routes)
   ],
   exports: [
-    HospitalSidebarComponent ,
+  DashboardComponent
     
   ]
 })

@@ -1,51 +1,43 @@
-<div class="bg-card border-b border-border">
-  <div class="px-4 py-4">
-    <!-- Top Row -->
-    <div class="flex flex-wrap items-center gap-3 mb-6">
-      <button class="h-8 w-8 flex items-center justify-center rounded hover:bg-muted">
-        <lucide-icon name="arrow-left" class="h-4 w-4"></lucide-icon>
+<div class="card border-bottom">
+  <div class="card-body p-4">
 
+    <!-- Top Row -->
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+      <button class="btn btn-light btn-sm d-flex align-items-center justify-content-center p-0 rounded-circle"
+              style="width: 32px; height: 32px;">
+        <i class="fas fa-arrow-left"></i>
       </button>
-      <span class="text-sm text-muted-foreground">Visit Lists</span>
-      <span class="bg-background text-xs font-medium px-3 py-1 rounded-md">
-        MRID#985412
-      </span>
+      <span class="text-muted small">Visit Lists</span>
+      <span class="badge bg-light text-dark px-3 py-2 rounded">MRID#985412</span>
     </div>
 
     <!-- Patient ID -->
-    <div class="flex flex-wrap items-center gap-3 mb-4">
-      <span class="bg-muted px-3 py-1 rounded-md font-medium text-sm">
-        Patient Id : PT-125482
-      </span>
-      <span class="bg-success text-success-foreground text-xs px-2 py-1 rounded-md">
-        ● Active
-      </span>
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+      <span class="badge bg-secondary px-3 py-2 rounded">Patient Id : PT-125482</span>
+      <span class="badge bg-success text-white px-2 py-1 rounded">● Active</span>
     </div>
 
     <!-- Main Info -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+      
       <!-- Left Side -->
-      <div class="flex flex-row md:flex-row sm:items-start gap-4 flex-1">
+      <div class="d-flex flex-row align-items-start gap-3 flex-grow-1">
         <!-- Avatar -->
-        <div
-          class="h-12 w-12 md:h-16 md:w-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-base md:text-lg font-semibold shrink-0">
+        <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-semibold"
+             style="width: 100px; height: 64px; font-size: 1.2rem;">
           K
         </div>
 
         <!-- Details -->
-        <div class="flex flex-col justify-center">
-          <!-- Name & Age/Gender -->
-          <div class="flex flex-row flex-wrap items-center gap-2">
-            <h2 class="text-base md:text-2xl font-semibold">Krishnadas . P S</h2>
-            <div class="text-xs md:text-sm text-muted-foreground">
-              Age: 45 | Gender: Male
-            </div>
+        <div class="d-flex flex-column flex-md-row  justify-content-between align-items-start">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <h5 class="mb-0 fw-bold fs-4">Krishnadas P S</h5>
+            <span class="text-muted small">Age: 45 | Gender: Male</span>
           </div>
 
-          <!-- Extra Info -->
-          <div class="mt-1 md:mt-2">
-            <div class="text-sm md:text-base font-medium text-primary">IP ID: #56784567</div>
-            <div class="text-xs md:text-sm text-muted-foreground">
+           <div class="mt-1 mt-md-0 ms-md-7">
+            <div class="fw-medium">IP ID: #56784567</div>
+            <div class="text-muted small">
               Admitted: 16/12/2024. 15:32 PM | Reason: Surgery 101235
             </div>
           </div>
@@ -53,10 +45,10 @@
       </div>
 
       <!-- Right Side Buttons -->
-      <div class="flex w-full md:w-auto justify-end">
-        <button class="border border-border px-3 py-1 rounded-md text-sm flex items-center gap-1 w-full md:w-auto">
+      <div class="d-flex justify-content-end w-100 w-md-auto">
+        <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1">
           See Patient Details
-          <i data-lucide="external-link" class="h-3 w-3"></i>
+          <i class="fas fa-up-right-from-square"></i>
         </button>
       </div>
     </div>

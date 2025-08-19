@@ -1,0 +1,77 @@
+/* Tabs container (default = mobile full width) */
+.tabs-container {
+    display: flex;
+    position: relative;
+    width: 300px;
+    /* adjust as needed */
+    height: 2.8rem;
+    background: #f5f5f5;
+    /* light grey bg */
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px #ddd;
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    z-index: 2;
+    transition: color 0.25s ease-in-out;
+}
+
+.tab-btn.active {
+    color: #222;
+    font-weight: 600;
+}
+
+/* Slider */
+.tab-slider {
+    position: relative;
+    
+    //top : 20%; 
+    display: inline-block;
+    margin-top: 5px;  
+    //  margin-bottom: 5px;          /* move it down a bit */
+    //left: 5%;              /* add spacing from left */
+    width: 50%;
+    /* smaller than 50% so it doesn’t touch borders */
+    height: 2.15rem;
+    /* smaller than full height */
+    background: #e0e0e0;
+    /* soft grey highlight */
+    border-radius: 0.5rem;
+    transition: transform 0.3s ease-in-out;
+    z-index: 1;
+}
+
+
+/* Desktop shrink */
+@media (min-width: 768px) {
+    .tabs-container {
+        width: 300px;
+    }
+}
+
+
+
+/* Match Tailwind "text-sm" */
+.text-sm {
+    font-size: 0.875rem;
+}
+
+/* Table style refinements */
+table.table th,
+table.table td {
+    padding: 0.75rem;
+    font-size: 0.9rem;
+}
+
+/* Badge small tweak */
+.text-xs {
+    font-size: 0.75rem;
+}

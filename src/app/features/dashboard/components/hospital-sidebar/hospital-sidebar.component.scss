@@ -1,0 +1,58 @@
+/* Handle transitions for sidebar open/close */
+/* Sidebar default transform (hidden on mobile) */
+.translate-x-n100 {
+  transform: translateX(-100%);
+}
+
+.translate-x-0 {
+  transform: translateX(0);
+}
+
+/* On desktop (≥768px), sidebar should always be visible */
+@media (min-width: 768px) {
+  aside {
+    transform: none !important;
+    position: static !important; /* behave like normal sidebar */
+    display: block !important;   /* always show */
+  }
+}
+
+
+.transition {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Custom color mappings (Bootstrap lacks these) */
+.bg-card {
+  background-color: #ffffff; /* same as Tailwind bg-card */
+}
+
+.bg-muted {
+  background-color: #f8f9fa; /* Bootstrap light */
+}
+
+.text-foreground {
+  color: #212529;
+}
+
+.text-muted-foreground {
+  color: #6c757d;
+}
+
+.text-primary-foreground {
+  color: #ffffff;
+}
+
+/* Hover helpers */
+.hover-bg-muted:hover {
+  background-color: #f8f9fa;
+}
+
+.hover-text-foreground:hover {
+  color: #212529;
+}
+
+/* Sidebar z-index (Bootstrap doesn't have z-40) */
+.z-40 {
+  z-index: 1040;
+}

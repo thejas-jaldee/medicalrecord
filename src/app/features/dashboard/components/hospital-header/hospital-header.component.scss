@@ -1,0 +1,33 @@
+/* Bootstrap overrides for Tailwind equivalents */
+
+/* Fix avatar image fit */
+.object-fit-cover {
+  object-fit: cover;
+}
+
+/* Custom colors mapping Tailwind -> Bootstrap */
+.bg-card {
+  background-color: #ffffff; /* same as bg-white */
+}
+
+.bg-muted {
+  background-color: #f8f9fa; /* Bootstrap's light gray */
+}
+
+.text-foreground {
+  color: #212529; /* Bootstrap default text */
+}
+
+.text-muted-foreground {
+  color: #6c757d; /* Bootstrap muted text */
+}
+
+/* Primary foreground (white text inside primary bg) */
+.text-primary-foreground {
+  color: #ffffff;
+}
+
+/* Adjust small heading font weight */
+.fw-semibold {
+  font-weight: 600; /* Bootstrap stops at 500/700, so we add 600 */
+}

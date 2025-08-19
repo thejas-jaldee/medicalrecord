@@ -1,54 +1,46 @@
-<div class="bg-card rounded-xl border border-border">
+<div class="card rounded-3 border">
   <!-- Header -->
-  <div class="p-4 sm:p-6 pb-4">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-      <p class="text-sm text-muted-foreground text-center sm:text-left">
+  <div class="card-body p-4 pb-2">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
+      <p class="text-muted small text-center text-sm-start mb-0">
         Click arrow buttons to view next visit details with date & time
       </p>
-      <button
-        class="bg-primary hover:bg-primary-dark rounded-lg px-4 py-2 text-white flex items-center justify-center gap-2 text-sm sm:text-base w-full sm:w-auto">
-        <lucide-icon name="plus" class="h-4 w-4"></lucide-icon>
+      <button class="btn btn-primary d-flex align-items-center justify-content-center gap-2 px-3 py-2">
+        <i class="fas fa-plus"></i>
         Add Visit
       </button>
     </div>
 
     <!-- Date Selector -->
-    <div class="flex items-center gap-4 mb-6">
-      <div class="flex items-center gap-3">
-        <span class="text-lg">📅</span>
+    <div class="d-flex align-items-center gap-3 mb-4">
+      <span class="fs-5">📅</span>
 
-        <!-- Custom Angular Select -->
-        <div class="relative w-full sm:w-auto">
-          <button type="button"
-            class="flex items-center justify-between min-w-[220px] border-0 bg-muted/50 rounded-lg px-3 py-2 text-sm"
-            (click)="isDateMenuOpen = !isDateMenuOpen">
-            {{ selectedDate }}
-            <i data-lucide="chevron-down" class="h-4 w-4 text-muted-foreground"></i>
-          </button>
-
-          <!-- Dropdown -->
-          <div *ngIf="isDateMenuOpen"
-            class="absolute z-50 mt-1 w-full rounded-lg border border-border bg-card shadow-md">
-            <button *ngFor="let date of dates" class="w-full text-left px-3 py-2 hover:bg-muted/80 text-sm"
-              (click)="selectDate(date)">
+      <!-- Bootstrap Dropdown -->
+      <div class="dropdown">
+        <button class="btn btn-light dropdown-toggle" type="button" id="dateDropdown" data-bs-toggle="dropdown"
+          aria-expanded="false">
+          {{ selectedDate }}
+        </button>
+        <ul class="dropdown-menu" aria-labelledby="dateDropdown">
+          <li *ngFor="let date of dates">
+            <button class="dropdown-item" (click)="selectDate(date)">
               {{ date }}
             </button>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </div>
 
-
     <!-- Time Slots -->
-    <div class="px-4 sm:px-6 pb-4">
-      <div class="flex gap-3 overflow-x-auto sm:flex-wrap sm:overflow-visible pb-2">
+    <div class="px-2">
+      <div class="d-flex gap-2 overflow-auto flex-sm-wrap pb-2">
         <button *ngFor="let time of timeSlots" (click)="selectTime(time)"
-          class="min-w-[90px] sm:min-w-[120px] rounded-lg flex-shrink-0 font-medium px-3 py-2 border text-sm sm:text-base"
-          [ngClass]="selectedTime === time 
-          ? 'bg-foreground text-background border-foreground' 
-          : 'border-border hover:bg-muted/80'">
+          class="btn btn-sm flex-shrink-0 px-3 py-2 fw-medium text-nowrap" [ngClass]="selectedTime === time 
+            ? 'btn-dark text-white' 
+            : 'btn-outline-secondary'">
           🕐 {{ time }}
         </button>
       </div>
     </div>
   </div>
+</div>
